@@ -15,6 +15,8 @@ pygame.display.set_caption("Python Space Invaders")
 clock = pygame.time.Clock()
 
 spaceship = Spaceship()
+spaceship_group = pygame.sprite.GroupSingle()
+spaceship_group.add(spaceship)
 
 while True:
     for event in pygame.event.get():
@@ -24,6 +26,7 @@ while True:
 
     #drawing
     screen.fill(grey)
+    spaceship_group.draw(screen)
     
     pygame.display.update()
     clock.tick(60)
