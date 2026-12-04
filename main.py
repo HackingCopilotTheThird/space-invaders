@@ -1,6 +1,6 @@
 import pygame
 import sys
-from spaceship import Spaceship
+from game import Game
 
 pygame.init()
 
@@ -14,11 +14,7 @@ pygame.display.set_caption("Python Space Invaders")
 
 clock = pygame.time.Clock()
 
-spaceship = Spaceship(screen_width, screen_height)
-spaceship_group = pygame.sprite.GroupSingle()
-spaceship_group.add(spaceship)
-
-
+game = Game(screen_width, screen_height)
 
 while True:
     for event in pygame.event.get():
@@ -27,12 +23,13 @@ while True:
             sys.exit()
 
     #updating
-    spaceship_group.update()
-    
+    game.spaceship_group.update()
     #drawing
     screen.fill(grey)
-    spaceship_group.draw(screen)
-    spaceship_group.sprite.lasers_group.draw(screen)
+    game.spaceship_group.draw(screen)
+    game.spaceship_group.sprite.lasers_group.draw(screen)
+    for obstacle in game.obstacles:
+        obstacle.blocks_group.draw(screen)
     
     pygame.display.update()
     clock.tick(60)

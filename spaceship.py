@@ -13,6 +13,7 @@ class Spaceship(pygame.sprite.Sprite):
         self.laser_ready = True
         self.laser_time = 0
         self.laser_delay = 300
+        
 
     def get_user_input(self):
         keys = pygame.key.get_pressed()
@@ -23,14 +24,17 @@ class Spaceship(pygame.sprite.Sprite):
         if keys[pygame.K_LEFT]:
             self.rect.x -= self.speed
         
-        if keys[pygame.K_SPACE]:
+        if keys[pygame.K_SPACE] and self.laser_ready:
+            self.laser_ready = False
             laser = Laser(self.rect.center, 5, screen_height)
             self.lasers_group.add(laser)
+            self.laser_time = pygame.time.get_ticks()
 
     def update(self):
         self.get_user_input()
         self.constrain_movement()
         self.lasers_group.update()
+        self.recharge_laser()
     
     def constrain_movement(self):
         if self.rect.right > self.screen_width:
@@ -41,5 +45,5 @@ class Spaceship(pygame.sprite.Sprite):
     def recharge_laser(self):
         if not self.laser_ready:
             current_time = pygame.time.get_ticks()
-            if current_time = self.laser_time >= self.laser_delay:
+            if current_time - self.laser_time >= self.laser_delay:
                 self.laser_ready = True
