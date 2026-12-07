@@ -24,6 +24,9 @@ class Game:
         self.score = 0
         self.highscore = 0
         self.explosion_sound = pygame.mixer.Sound("explosion.ogg")
+        self.load_highscore()
+        pygame.mixer.music.load("music.ogg")
+        pygame.mixer.music.play(-1)
 
     def create_obstacles(self):
         obstacle_width = len(grid[0]) * 3
@@ -34,3 +37,12 @@ class Game:
             obstacle = Obstacle(offset_x, self.screen_height - 100)
             obstacles.append(obstacle)
         return obstacles
+    
+    def create_aliens(self):
+        for row in range(5):
+            for column in range(11):
+                x = 75 + column * 55
+                y = 110 + row * 55
+
+                if row == 0:
+                    alien
