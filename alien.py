@@ -13,11 +13,11 @@ class Alien(pygame.sprite.Sprite):
         self.rect.x += direction
 
 class Mystership(pygame.sprite.Sprite):
-    def __init__(self, screen_width, offset)
-    super().__init__()
-    self.screen_width = screen_width
-	self.offset = offset
-	self.image = pygame.image.load("mystery.png")
+    def __init__(self, screen_width, offset):
+        super().__init__()
+        self.screen_width = screen_width
+	    self.offset = offset
+	    self.image = pygame.image.load("mystery.png")
 
     x = random.choice([self.offset / 2, self.screen_width + self.offset - set.image.get_width()])
     if x == self.offset/2:
