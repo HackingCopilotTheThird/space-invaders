@@ -139,15 +139,17 @@ class Game:
 		self.score = 0
 
 	def check_for_highscore(self):
-		if self.score > self.highscore:
-			self.highscore = self.score
-
-			with open("highscore.txt", "w") as file:
-				file.write(str(self.highscore))
+    	if self.score > self.highscore:
+        	self.highscore = self.score
+        	try:
+         	   with open("highscore.txt", "w") as file:
+             	   file.write(str(self.highscore))
+       		except Exception:
+         	   	pass
 
 	def load_highscore(self):
-		try:
-			with open("highscore.txt", "r") as file:
-				self.highscore = int(file.read())
-		except FileNotFoundError:
-			self.highscore = 0
+   		try:
+    	    with open("highscore.txt", "r") as file:
+    	        self.highscore = int(file.read())
+   		except Exception:
+    	    self.highscore = 0
