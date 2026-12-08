@@ -1,18 +1,10 @@
-import sys
-import pygame
-import random
+import pygame, random
 from spaceship import Spaceship
 from obstacle import Obstacle
 from obstacle import grid
 from alien import Alien
 from laser import Laser
 from alien import MysteryShip
-
-# True when running in the browser (pygbag), False on desktop
-IS_WEB = sys.platform == "emscripten"
-if IS_WEB:
-	import platform
-
 
 class Game:
 	def __init__(self, screen_width, screen_height, offset):
@@ -92,7 +84,7 @@ class Game:
 		#Spaceship
 		if self.spaceship_group.sprite.lasers_group:
 			for laser_sprite in self.spaceship_group.sprite.lasers_group:
-
+				
 				aliens_hit = pygame.sprite.spritecollide(laser_sprite, self.aliens_group, True)
 				if aliens_hit:
 					self.explosion_sound.play()
@@ -149,22 +141,13 @@ class Game:
 	def check_for_highscore(self):
 		if self.score > self.highscore:
 			self.highscore = self.score
-			try:
-				if IS_WEB:
-					platform.window.localStorage.setItem("highscore", str(self.highscore))
-				else:
-					with open("highscore.txt", "w") as file:
-						file.write(str(self.highscore))
-			except Exception:
-				pass
+
+			with open("highscore.txt", "w") as file:
+				file.write(str(self.highscore))
 
 	def load_highscore(self):
 		try:
-			if IS_WEB:
-				value = platform.window.localStorage.getItem("highscore")
-				self.highscore = int(value) if value else 0
-			else:
-				with open("highscore.txt", "r") as file:
-					self.highscore = int(file.read())
-		except Exception:
+			with open("highscore.txt", "r") as file:
+				self.highscore = int(file.read())
+		except FileNotFoundError:
 			self.highscore = 0
