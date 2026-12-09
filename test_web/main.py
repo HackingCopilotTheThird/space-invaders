@@ -3,7 +3,6 @@ import random
 import sys
 import traceback
 import pygame
-import game, spaceship, alien, laser, obstacle
 
 pygame.init()
 
@@ -15,38 +14,51 @@ grey = (29, 29, 27)
 yellow = (243, 216, 63)
 
 screen = pygame.display.set_mode((screen_width + offset, screen_height + 2 * offset))
-pygame.display.set_caption("Python Space Invaders")
-debug_font = pygame.font.Font(None, 28)
 clock = pygame.time.Clock()
 
 
-def status(text, color=(0, 0, 200)):
-    screen.fill(color)
-    lines = [text[i:i + 55] for i in range(0, len(text), 55)]
-    for n, line in enumerate(lines[:20]):
-        screen.blit(debug_font.render(line, False, (255, 255, 255)), (20, 20 + n * 30))
+def progress(step, bg=(0, 0, 200)):
+    screen.fill(bg)
+    for i in range(step):
+        pygame.draw.rect(screen, (0, 220, 0), (30 + i * 70, 30, 50, 50))
     pygame.display.update()
 
 
+def show_error(step, text):
+    progress(step, (150, 0, 0))
+    try:
+        f = pygame.font.Font("monogram.ttf", 26)
+        lines = [text[i:i + 50] for i in range(0, len(text), 50)]
+        for n, line in enumerate(lines[:20]):
+            screen.blit(f.render(line, False, (255, 255, 255)), (30, 110 + n * 30))
+        pygame.display.update()
+    except Exception:
+        pass
+
+
 async def main():
-    status("1. window ok")
+    step = 1
+    progress(step)  # blue + 1 square = window works
     await asyncio.sleep(0.5)
 
     try:
-        status("2. loading font")
-        await asyncio.sleep(0.2)
+        step = 2
+        progress(step)
+        await asyncio.sleep(0.5)
         font = pygame.font.Font("monogram.ttf", 40)
         level_surface = font.render("LEVEL 01", False, yellow)
         game_over_surface = font.render("GAME OVER", False, yellow)
         score_text_surface = font.render("SCORE", False, yellow)
         highscore_text_surface = font.render("HIGH-SCORE", False, yellow)
 
-        status("3. importing game")
-        await asyncio.sleep(0.2)
+        step = 3
+        progress(step)
+        await asyncio.sleep(0.5)
         from game import Game
 
-        status("4. creating Game()")
-        await asyncio.sleep(0.2)
+        step = 4
+        progress(step)
+        await asyncio.sleep(0.5)
         game = Game(screen_width, screen_height, offset)
 
         shoot_laser = pygame.USEREVENT
@@ -54,22 +66,21 @@ async def main():
         mysteryship = pygame.USEREVENT + 1
         pygame.time.set_timer(mysteryship, random.randint(4000, 8000))
 
-        status("5. starting loop")
+        step = 5
+        progress(step)
         await asyncio.sleep(0.5)
     except Exception as e:
         traceback.print_exc()
-        status("SETUP ERROR: " + type(e).__name__ + ": " + str(e), (120, 0, 0))
+        show_error(step, type(e).__name__ + ": " + str(e))
         while True:
             await asyncio.sleep(1)
 
     error_text = None
-
     while True:
         if error_text is not None:
-            status("LOOP ERROR: " + error_text, (120, 0, 0))
+            show_error(6, "LOOP: " + error_text)
             await asyncio.sleep(0.5)
             continue
-
         try:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -107,11 +118,9 @@ async def main():
                 x += 50
 
             screen.blit(score_text_surface, (50, 15, 50, 50))
-            score_surface = font.render(str(game.score).zfill(5), False, yellow)
-            screen.blit(score_surface, (50, 40, 50, 50))
+            screen.blit(font.render(str(game.score).zfill(5), False, yellow), (50, 40, 50, 50))
             screen.blit(highscore_text_surface, (550, 15, 50, 50))
-            highscore_surface = font.render(str(game.highscore).zfill(5), False, yellow)
-            screen.blit(highscore_surface, (625, 40, 50, 50))
+            screen.blit(font.render(str(game.highscore).zfill(5), False, yellow), (625, 40, 50, 50))
 
             game.spaceship_group.draw(screen)
             game.spaceship_group.sprite.lasers_group.draw(screen)
