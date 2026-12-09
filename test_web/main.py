@@ -3,6 +3,7 @@ import random
 import sys
 import traceback
 import pygame
+import game, spaceship, alien, laser, obstacle
 
 pygame.init()
 
